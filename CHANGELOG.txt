@@ -1,2 +1,4 @@
-4.1.12:
-- updated for 12.1.7
+4.1.13:
+- Classic: the gryphons stay hidden when you move or change the action bar in Edit Mode.
+- The chat message only shows up once at login, not after every loading screen.
+- added an icon for the addon list

@@ -1,4 +1,4 @@
-local ByeByeGryphons = LibStub("AceAddon-3.0"):NewAddon("ByeByeGryphons", "AceConsole-3.0", "AceEvent-3.0")
+local ByeByeGryphons = LibStub("AceAddon-3.0"):NewAddon("ByeByeGryphons", "AceConsole-3.0")
 local AceConfig = LibStub("AceConfig-3.0")
 local AceConfigDialog = LibStub("AceConfigDialog-3.0")
 
@@ -55,29 +55,16 @@ function ByeByeGryphons:OnInitialize()
 end
 
 function ByeByeGryphons:OnEnable()
-    self:RegisterEvent("PLAYER_ENTERING_WORLD", "LoadSettings")
+    self:LoadSettings()
+    if self.db.profile.PrintEnabled then
+        self:Print("Settings applied.")
+    end
 end
 
 function ByeByeGryphons:LoadSettings()
     local settings = self.db.profile
-    
-    if MainActionBar.EndCaps.LeftEndCap and MainActionBar.EndCaps.RightEndCap then
-        if settings.LeftGryphonHidden then
-            MainActionBar.EndCaps.LeftEndCap:Hide()
-        else
-            MainActionBar.EndCaps.LeftEndCap:Show()
-        end
+    local endCaps = MainActionBar.EndCaps
 
-        if settings.RightGryphonHidden then
-            MainActionBar.EndCaps.RightEndCap:Hide()
-        else
-            MainActionBar.EndCaps.RightEndCap:Show()
-        end
-    else
-        print("MainActionBar.EndCaps elements not found")
-    end
-
-    if settings.PrintEnabled then
-        self:Print("Settings applied.")
-    end
+    endCaps.LeftEndCap:SetShown(not settings.LeftGryphonHidden)
+    endCaps.RightEndCap:SetShown(not settings.RightGryphonHidden)
 end
